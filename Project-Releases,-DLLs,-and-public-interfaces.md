@@ -16,6 +16,7 @@ The intent behind the SDK zip is to allow other developers to more easily disass
 * bool PluginStarted
 All other fields, properties and methods are considered internal and subject to change.
 
+## Public Interfaces
 As of version 2.6.2.9, the public interfaces are defined as follows:
 ```
 public interface IDataSubscription
@@ -100,3 +101,89 @@ public interface IDataSubscription
     }
 ```
 
+## Public Models
+The following models are defined in FFXIV_ACT_Plugin.Common:
+
+```
+    public class Combatant
+    {
+        public Combatant()
+        {
+            NetworkBuffs = new NetworkBuff[30];
+        }
+
+        public uint ID { get; set; }
+        public uint OwnerID { get; set; }
+        public byte type { get; set; }
+        public int Job { get; set; }
+        public int Level { get; set; }
+        public string Name { get; set; }
+        public uint CurrentHP { get; set; }
+        public uint MaxHP { get; set; }
+        public uint CurrentMP { get; set; }
+        public uint MaxMP { get; set; }
+        public uint CurrentCP { get; set; }
+        public uint MaxCP { get; set; }
+        public uint CurrentGP { get; set; }
+        public uint MaxGP { get; set; }
+        public Boolean IsCasting { get; set; }
+        public uint CastBuffID { get; set; }
+        public uint CastTargetID { get; set; }
+        public Single CastDurationCurrent { get; set; }
+        public Single CastDurationMax { get; set; }
+        public Single PosX { get; set; }
+        public Single PosY { get; set; }
+        public Single PosZ { get; set; }
+        public Single Heading { get; set; }
+        public uint CurrentWorldID { get; set; }
+        public uint WorldID { get; set; }
+        public string WorldName { get; set; }
+        public uint BNpcNameID { get; set; }
+        public uint BNpcID { get; set; }
+        public uint TargetID { get; set; }
+        public byte EffectiveDistance { get; set; }
+
+        public PartyType PartyType { get; set; }
+        public IntPtr Address { get; set; }
+        public int Order { get; set; }
+
+        public NetworkBuff[] NetworkBuffs;
+    }
+```
+
+```
+    public class NetworkBuff
+    {
+        public UInt16 BuffID { get; set; }
+        public UInt16 BuffExtra { get; set; }
+        public DateTime Timestamp { get; set; }
+        public float Duration { get; set; }
+        public uint ActorID { get; set; }
+        public string ActorName { get; set; }
+        public uint TargetID { get; set; }
+        public string TargetName { get; set; }
+    }
+```
+
+```
+    public class Player
+    {
+        public uint JobID { get; set; }
+        public uint Str { get; set; }
+        public uint Dex { get; set; }
+        public uint Vit { get; set; }
+        public uint Intel { get; set; }
+        public uint Mnd { get; set; }
+        public uint Pie { get; set; }
+        public uint Attack { get; set; }
+        public uint DirectHit { get; set; }
+        public uint Crit { get; set; }
+        public uint AttackMagicPotency { get; set; }
+        public uint HealMagicPotency { get; set; }
+        public uint Det { get; set; }
+        public uint SkillSpeed { get; set; }
+        public uint SpellSpeed { get; set; }
+        public uint Tenacity { get; set; }
+        public UInt64 LocalContentId { get; set; }
+    }
+```
