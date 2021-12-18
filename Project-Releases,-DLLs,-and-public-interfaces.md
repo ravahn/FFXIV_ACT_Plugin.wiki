@@ -149,6 +149,13 @@ The following models are defined in FFXIV_ACT_Plugin.Common:
 
         public NetworkBuff[] NetworkBuffs;
     }
+
+    public enum PartyType
+    {
+        None = 0,
+        Party = 1,
+        Alliance = 2
+    }
 ```
 
 ```
